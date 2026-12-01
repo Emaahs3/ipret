@@ -1,0 +1,17 @@
+with    statut_emprunteur AS
+(
+SELECT
+    NULLIF(TRIM(UPPER(CD_STATUT_EMPRUNTEUR)), '') AS CD_STATUT_EMPRUNTEUR,
+    NULLIF(TRIM(REGEXP_REPLACE(INITCAP(LB_STATUT_EMPRUNTEUR), '\\s+', ' ')), '') AS LB_STATUT_EMPRUNTEUR
+FROM {{ source('bronze', 'STATUT_EMPRUNTEUR') }}
+)
+
+-- 2. Numérotation des doublons par CD_STATUT_EMPRUNTEUR
+
+SELECT
+    *,
+    ROW_NUMBER() OVER (
+        PARTITION BY CD_STATUT_EMPRUNTEUR
+        ORDER BY LB_STATUT_EMPRUNTEUR
+    ) AS rn
+FROM statut_emprunteur

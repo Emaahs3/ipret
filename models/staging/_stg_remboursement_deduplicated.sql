@@ -1,0 +1,26 @@
+with  remboursement AS(
+SELECT
+    NULLIF(TRIM(CAST(ID_REMBOURSEMENT AS VARCHAR)), '') AS ID_REMBOURSEMENT,
+    coalesce
+    (
+      try_to_date(replace(trim(DT_REMBOURSEMENT), '/', '-'), 'YYYY-MM-DD'), 
+      try_to_date(replace(trim(DT_REMBOURSEMENT), '/', '-'), 'DD-MM-YYYY'), 
+      try_to_date(replace(trim(DT_REMBOURSEMENT), '/', '-'), 'MM-DD-YYYY') 
+      
+    ) as DT_REMBOURSEMENT,
+    TRY_TO_DECIMAL(NULLIF(REPLACE(REGEXP_REPLACE(TRIM(CAST(MT_REMBOURSE AS VARCHAR)), '[^0-9,.-]', ''),',', '.'),''),15,2) AS MT_REMBOURSE,
+    TRY_TO_DECIMAL(NULLIF( REPLACE(REGEXP_REPLACE(TRIM(CAST(MT_CAPITAL_PAYE AS VARCHAR)), '[^0-9,.-]', ''),',','.'),''),15, 2) AS MT_CAPITAL_PAYE,
+    TRY_TO_DECIMAL(NULLIF(REPLACE( REGEXP_REPLACE(TRIM(CAST(MT_INTERET_PAYE AS VARCHAR)), '[^0-9,.-]', ''),',','.' ), '' ),15,2) AS MT_INTERET_PAYE,
+    NULLIF(TRIM(UPPER(CD_MODE_REMBOURSEMENT)), '') AS CD_MODE_REMBOURSEMENT,
+    NULLIF(TRIM(CAST(ID_PRET AS VARCHAR)), '') AS ID_PRET
+FROM {{ source('bronze', 'REMBOURSEMENT') }}
+)
+-- 2. Numérotation des doublons par ID_REMBOURSEMENT
+
+SELECT
+    *,
+    ROW_NUMBER() OVER (
+        PARTITION BY ID_REMBOURSEMENT
+        ORDER BY DT_REMBOURSEMENT DESC, MT_REMBOURSE DESC
+    ) AS rn
+FROM remboursement

@@ -1,0 +1,27 @@
+with  pret as
+(
+SELECT
+    NULLIF(TRIM(CAST(ID_PRET AS VARCHAR)), '') AS ID_PRET,
+    coalesce
+    (
+      try_to_date(replace(trim(DT_PRET), '/', '-'), 'YYYY-MM-DD'), 
+      try_to_date(replace(trim(DT_PRET), '/', '-'), 'DD-MM-YYYY'), 
+      try_to_date(replace(trim(DT_PRET), '/', '-'), 'MM-DD-YYYY') 
+      
+    ) as DT_PRET,
+   NULLIF(REPLACE(REGEXP_REPLACE(CAST(MT_PRET AS VARCHAR), '[^0-9,.-]', ''),',','.'),'')::NUMERIC(16, 4) AS MT_PRET,
+    TRY_TO_NUMBER(NULLIF(REGEXP_REPLACE(TRIM(CAST(NB_DUREE_REMBOURSEMENT AS VARCHAR)), '[^0-9-]', ''), ''),38,0)::INT AS NB_DUREE_REMBOURSEMENT,
+    TRY_TO_DECIMAL(NULLIF(REPLACE(REGEXP_REPLACE(TRIM(CAST(TX_INTERET_PRET AS VARCHAR)), '[^0-9,.-]', ''),',', '.'), ''), 6,4) AS TX_INTERET_PRET,
+    NULLIF(TRIM(UPPER(CD_TYPE_PRET)), '') AS CD_TYPE_PRET,
+    NULLIF(TRIM(ID_EMPRUNTEUR), '') AS ID_EMPRUNTEUR,
+    NULLIF(TRIM(UPPER(CD_STATUT_PRET)), '') AS CD_STATUT_PRET,
+    NULLIF(TRIM(UPPER(CD_PERIODICITE_REMBOURSEMENT)), '') AS CD_PERIODICITE_REMBOURSEMENT
+FROM {{ source('bronze', 'PRET') }}
+)
+SELECT
+    *,
+    ROW_NUMBER() OVER (
+        PARTITION BY ID_PRET
+        ORDER BY DT_PRET DESC, MT_PRET DESC
+    ) AS rn
+FROM pret

@@ -1,0 +1,118 @@
+version: 2
+
+# =====================================================================
+# BRONZE : données brutes (sources)
+# =====================================================================
+sources:
+  - name: bronze
+    description: "Données brutes ipret (tout en VARCHAR, aucune transformation)"
+    database: ipret
+    schema: bronze
+    tables:
+      - name: emprunteur
+        columns:
+          - name: id_emprunteur
+            tests: [not_null, unique]
+          - name: lb_civilite_emprunteur
+          - name: lb_nom_emprunteur
+          - name: lb_prenom_emprunteur
+          - name: dt_naissance_emprunteur
+          - name: lb_email_emprunteur
+          - name: cd_postal_emprunteur
+          - name: cd_type_emprunteur
+          - name: cd_statut_emprunteur
+
+      - name: pret
+        columns:
+          - name: id_pret
+            tests: [not_null, unique]
+          - name: dt_pret
+          - name: mt_pret
+          - name: nb_duree_remboursement
+          - name: tx_interet_pret
+          - name: cd_type_pret
+          - name: id_emprunteur
+          - name: cd_statut_pret
+          - name: cd_periodicite_remboursement
+
+      - name: remboursement
+        columns:
+          - name: id_remboursement
+            tests: [not_null, unique]
+          - name: dt_remboursement
+          - name: mt_rembourse
+          - name: mt_capital_paye
+          - name: mt_interet_paye
+          - name: cd_mode_remboursement
+          - name: id_pret
+
+      - name: mode_remboursement
+        columns:
+          - name: cd_mode_remboursement
+            tests: [not_null, unique]
+          - name: lb_mode_remboursement
+
+      - name: periodicite_remboursement
+        columns:
+          - name: cd_periodicite_remboursement
+            tests: [not_null, unique]
+          - name: lb_periodicite_remboursement
+
+      - name: statut_emprunteur
+        columns:
+          - name: cd_statut_emprunteur
+            tests: [not_null, unique]
+          - name: lb_statut_emprunteur
+
+      - name: statut_pret
+        columns:
+          - name: cd_statut_pret
+            tests: [not_null, unique]
+          - name: lb_statut_pret
+
+      - name: type_emprunteur
+        columns:
+          - name: cd_type_emprunteur
+            tests: [not_null, unique]
+          - name: lb_type_emprunteur
+
+      - name: type_pret
+        columns:
+          - name: cd_type_pret
+            tests: [not_null, unique]
+          - name: lb_type_pret
+
+models:
+  # Modèles existants dans models/silver : schéma forcé à silver
+  # (les modèles gold sont décrits dans models/gold/schema_gold.yml)
+  - name: dim_calendar
+    config:
+      schema: silver
+
+  - name: dim_emprunteur
+    config:
+      schema: silver
+
+  - name: dim_mode_remboursement
+    config:
+      schema: silver
+
+  - name: dim_periodicite_remboursement
+    config:
+      schema: silver
+
+  - name: dim_statut_pret
+    config:
+      schema: silver
+
+  - name: dim_type_pret
+    config:
+      schema: silver
+
+  - name: fact_pret
+    config:
+      schema: silver
+
+  - name: fact_remboursement
+    config:
+      schema: silver

@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: ipret
+    schema: bronze
+    tables:
+      - name: EMPRUNTEUR
+      - name: MODE_REMBOURSEMENT
+      - name: PERIODICITE_REMBOURSEMENT
+      - name: PRET
+      - name: REMBOURSEMENT
+      - name: STATUT_EMPRUNTEUR 
+      - name: STATUT_PRET
+      - name: TYPE_EMPRUNTEUR
+      - name: TYPE_PRET
