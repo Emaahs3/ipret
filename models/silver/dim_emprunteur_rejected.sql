@@ -39,11 +39,11 @@ select
     CD_STATUT_EMPRUNTEUR,
     convert_timezone('Europe/Paris', current_timestamp()) as rejected_at,
     case
-        when cp_cd  is null then 'missing code postal'
+    
         when te_cd  is null then 'missing type emprunteur code'
         when ste_cd is null then 'missing statut emprunteur code'
     end as rejected_reason
 from emprunteur_join
-where cp_cd  is null
-   or te_cd  is null
+
+  where  te_cd  is null
    or ste_cd is null

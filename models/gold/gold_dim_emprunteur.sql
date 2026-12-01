@@ -53,6 +53,6 @@ g.lib_country
         on e.cd_type_emprunteur = te.cd_type_emprunteur
     inner join {{ref('dim_statut_emprunteur')}}  se
         on e.cd_statut_emprunteur = se.cd_statut_emprunteur
-    inner join geographic_area  g
+    left join geographic_area  g
         on e.code_postal = g.cd_postal  
     

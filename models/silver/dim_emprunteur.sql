@@ -20,6 +20,6 @@ from  {{ref('snap_emprunteur')}} se
     left outer join {{ref('dim_type_emprunteur')}} te on se.cd_type_emprunteur = te.cd_type_emprunteur
     left outer join {{ref('dim_statut_emprunteur')}} ste on se.cd_statut_emprunteur = ste.cd_statut_emprunteur
     left outer join {{ref('dim_code_postal')}} cp on se.CD_POSTAL_EMPRUNTEUR = cp.cd_postal
-where cp.cd_postal is not null
-and te.cd_type_emprunteur is not null
+
+where te.cd_type_emprunteur is not null
 and se.cd_statut_emprunteur is not null 
