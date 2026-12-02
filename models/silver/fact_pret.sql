@@ -10,8 +10,6 @@ sp.DT_PRET,
 sp.MT_PRET,
 sp.NB_DUREE_REMBOURSEMENT,
 sp.TX_INTERET_PRET, 
-
-
 tp.CD_TYPE_PRET, 
 tp.LB_TYPE_PRET,
 de.id_emprunteur,
