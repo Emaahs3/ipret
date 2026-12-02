@@ -1,6 +1,6 @@
 with distinct_region as 
 (
-Select distinct code_region,region_name from bronze.stg_file_zone_geographique
+Select distinct code_region,region_name from {{ref('stg_file_zone_geographique')}}
 ),
 deduplicated_region as 
 (

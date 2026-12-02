@@ -15,5 +15,5 @@ row_number() over (order by code_department) as id_dim_department
 department_name,
 id_dim_region
 from deduplicated_department d
-    inner join silver.dim_region r on d.code_region= r.cd_region
+    inner join {{ref('dim_region')}} r on d.code_region= r.cd_region
 where rn=1
